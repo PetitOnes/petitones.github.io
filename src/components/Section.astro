@@ -1,6 +1,7 @@
 ---
 // 巻物の1節。英語の大見出し + 日本語の小見出し(モフリンの作り)
-const { id, en, ja, tone = false } = Astro.props;
+import Peek from './Peek.astro';
+const { id, en, ja, tone = false, peek = '', side = 'right' } = Astro.props;
 ---
 <section id={id} class:list={['sec', { tone }]}>
   <div class="wrap">
@@ -8,4 +9,5 @@ const { id, en, ja, tone = false } = Astro.props;
     <h2 class="ja">{ja}</h2>
     <slot />
   </div>
+  {peek && <Peek who={peek} side={side} />}
 </section>

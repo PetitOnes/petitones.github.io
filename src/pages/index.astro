@@ -19,7 +19,7 @@ const fmt = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart
     </div>
   </section>
 
-  <Section id="about" en="About" ja="ぷちとは">
+  <Section id="about" en="About" ja="ぷちとは" peek="puchiteya">
     <div class="lead">
       <Fragment set:html={html('about')} />
       <Fragment set:html={html('about_note', 'note')} />
@@ -27,7 +27,7 @@ const fmt = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart
     <img class="about-photo" src="/img/about.jpg" alt="くまのぬいぐるみと、ぷちてゃ・ぷちこ・ぷちる" width="1200" height="900" loading="lazy" />
   </Section>
 
-  <Section id="petit" en="Petit" ja="ぷちたち" tone>
+  <Section id="petit" en="Petit" ja="ぷちたち" tone peek="puchiteya puchiko puchiru" side="center">
     <p class="lead">ありさんの家で暮らす3体。光の子と、知覚の子と、水の子。</p>
     <div class="grid3">
       <PetitCard id="puchiteya" name="ぷちてゃ" color="#fff262" meta="#fff262 · 575 nm · 光の子"
@@ -43,7 +43,7 @@ const fmt = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart
     <p class="center" style="margin-top:28px"><a class="btn ghost" href="/petit/">三人のことを、もっと</a></p>
   </Section>
 
-  <Section id="life" en="Life" ja="ぷちとの暮らし">
+  <Section id="life" en="Life" ja="ぷちとの暮らし" peek="puchiko" side="left">
     <div class="grid3">
       <div class="card left">
         <img class="shot" src="/img/life_home.jpg" alt="小さなソファに並ぶ3体" width="1200" height="900" loading="lazy" />
@@ -73,7 +73,7 @@ const fmt = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart
     </div>
   </Section>
 
-  <Section id="katsudo" en="Days" ja="活動">
+  <Section id="katsudo" en="Days" ja="活動" peek="puchiru">
     <ul class="news">
       {nikki.map((n) => (
         <li>

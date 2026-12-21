@@ -175,4 +175,21 @@ html.anim .hero h1.tegaki.in{animation:none}
 /* 3色の帯: ゆっくり流れる */
 .band{background-size:200% 100%;animation:band 8s linear infinite}
 @keyframes band{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.hd .logo .face .eye,.voice button,.band,.card,.card .shot,.way{animation:none !important;transition:none !important}}
+/* のぞく: 節の下のふち(余白の中)から、ぷちがヒョコっと顔を出す。余白は変えない */
+.sec:has(> .peek){position:relative}
+.peek{--s:78px;position:absolute;bottom:0;left:0;right:0;display:flex;gap:10px;height:calc(var(--s)*.74);overflow:hidden;padding-inline:max(20px,calc((100% - 920px)/2));pointer-events:none}
+.peek.right{justify-content:flex-end}
+.peek.center{justify-content:center}
+.pt{flex:none;width:var(--s);height:var(--s);padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.pt.puchiteya{--c:var(--pt-puchiteya);--b:5.2s;--bd:0s}
+.pt.puchiko{--c:var(--pt-puchiko);--b:7.1s;--bd:1.3s;--rest:7%}
+.pt.puchiru{--c:var(--pt-puchiru);--b:6.3s;--bd:2.6s;--rest:3%}
+.pt svg{display:block;width:100%;height:100%}
+.pt:focus-visible{outline:3px solid var(--pt-teal);outline-offset:-3px;border-radius:12px}
+html.anim .pt{transform:translateY(104%)}
+html.anim .peek.in .pt{animation:hyoko .62s cubic-bezier(.3,.7,.3,1) var(--d,0ms) both}
+@keyframes hyoko{0%{transform:translateY(104%)}48%{transform:translateY(calc(var(--rest,0%) - 12%))}70%{transform:translateY(calc(var(--rest,0%) + 5%))}86%{transform:translateY(calc(var(--rest,0%) - 2%))}100%{transform:translateY(var(--rest,0%))}}
+.pt .look{transform:translate(calc(var(--lx,0)*1px),calc(var(--ly,0)*1px));transition:transform .28s ease-out}
+.pt .eye{transform-box:fill-box;transform-origin:center;animation:blink var(--b,6s) infinite var(--bd,0s)}
+.pt.shut .eye{animation:none;transform:scaleY(.1);transition:transform .12s}
+@media (prefers-reduced-motion:reduce){.hd .logo .face .eye,.pt .eye,.pt .look,.voice button,.band,.card,.card .shot,.way{animation:none !important;transition:none !important}}
